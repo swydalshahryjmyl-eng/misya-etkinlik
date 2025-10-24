@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Etkinlik Katılım Formu</title>
+<style>
+body{font-family:'Poppins',sans-serif;background:linear-gradient(135deg,#4b006e,#00664b);color:white;margin:0;display:flex;justify-content:center;align-items:center;min-height:100vh;}
+.container{background:rgba(255,255,255,0.1);padding:25px;border-radius:12px;width:90%;max-width:400px;box-shadow:0 0 20px rgba(0,0,0,0.5);}
+h1{text-align:center;margin-bottom:15px;text-shadow:0 0 8px #00ffaa;}
+input,select{width:100%;padding:10px;margin:8px 0;border:none;border-radius:6px;outline:none;}
+button{width:100%;background:#00ffaa;border:none;padding:12px;border-radius:6px;color:#000;font-size:16px;cursor:pointer;margin-top:10px;transition:0.3s;}
+button:hover{background:#66ffcc;}
+</style>
+</head>
+<body>
+<div class="container">
+<h1 id="etkinlikBaslik">Etkinlik</h1>
+<input type="text" id="isim" placeholder="İsim">
+<input type="text" id="soyisim" placeholder="Soyisim">
+<input type="text" id="no" placeholder="Öğrenci Numarası">
+<input type="text" id="tel" placeholder="Telefon Numarası">
+<input type="text" id="fakulte" placeholder="Fakülte">
+<input type="text" id="bolum" placeholder="Bölüm">
+<button onclick="katil()">Katıl</button>
+</div>
+
+<script>
+const urlParams=new URLSearchParams(window.location.search);
+const etkinlik=urlParams.get("etkinlik")||"Etkinlik";
+document.getElementById("etkinlikBaslik").innerText=etkinlik;
+
+function katil(){
+  const isim=document.getElementById("isim").value.trim();
+  const soyisim=document.getElementById("soyisim").value.trim();
+  const no=document.getElementById("no").value.trim();
+  const tel=document.getElementById("tel").value.trim();
+  const fakulte=document.getElementById("fakulte").value.trim();
+  const bolum=document.getElementById("bolum").value.trim();
+  if(!isim||!soyisim||!no||!tel||!fakulte||!bolum){alert("Tüm alanları doldurun.");return;}
+  const kayit={isim,soyisim,no,tel,fakulte,bolum};
+  const kayitlar=JSON.parse(localStorage.getItem("katilimlar_"+etkinlik)||"[]");
+  kayitlar.push(kayit);
+  localStorage.setItem("katilimlar_"+etkinlik,JSON.stringify(kayitlar));
+  alert("Katılımınız alınmıştır. Teşekkürler!");
+  document.querySelectorAll("input").forEach(i=>i.value="");
+}
+</script>
+</body>
+</html>
